@@ -1,5 +1,6 @@
-/*jshint indent: 4, browser:true*/
-/*global L*/
+import L from 'leaflet';
+import { Player } from './Player';
+import { TimeDimension } from './TimeDimension';
 
 /*
  * L.Control.TimeDimension: Leaflet control to manage a timeDimension
@@ -108,7 +109,7 @@ L.UI.Knob = L.Draggable.extend({
  * L.Control.TimeDimension: Leaflet control to manage a timeDimension
  */
 
-L.Control.TimeDimension = L.Control.extend({
+var Control = L.Control.extend({
     options: {
         styleNS: 'leaflet-control-timecontrol',
         position: 'bottomleft',
@@ -212,7 +213,7 @@ L.Control.TimeDimension = L.Control.extend({
             if (this.options.player) {
                 this._player = this.options.player;
             } else {
-                this._player = new L.TimeDimension.Player(this.options.playerOptions, this._timeDimension);
+                this._player = new Player(this.options.playerOptions, this._timeDimension);
             }
         }
         if (this.options.autoPlay) {
@@ -611,13 +612,4 @@ L.Control.TimeDimension = L.Control.extend({
 
 });
 
-L.Map.addInitHook(function() {
-    if (this.options.timeDimensionControl) {
-        this.timeDimensionControl = L.control.timeDimension(this.options.timeDimensionControlOptions || {});
-        this.addControl(this.timeDimensionControl);
-    }
-});
-
-L.control.timeDimension = function(options) {
-    return new L.Control.TimeDimension(options);
-};
+export { Control };

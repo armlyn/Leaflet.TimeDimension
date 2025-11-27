@@ -1,11 +1,13 @@
+import L from 'leaflet';
+
 /*
- * L.TimeDimension.Layer:  an abstract Layer that can be managed/synchronized with a TimeDimension.
+ * Layer:  an abstract Layer that can be managed/synchronized with a TimeDimension.
  * The constructor recieves a layer (of any kind) and options.
  * Any children class should implement `_onNewTimeLoading`, `isReady` and `_update` functions
  * to react to time changes.
  */
 
-L.TimeDimension.Layer = (L.Layer || L.Class).extend({
+var Layer = (L.Layer || L.Class).extend({
 
     includes: (L.Evented || L.Mixin.Events),
     options: {
@@ -120,6 +122,4 @@ L.TimeDimension.Layer = (L.Layer || L.Class).extend({
 
 });
 
-L.timeDimension.layer = function(layer, options) {
-    return new L.TimeDimension.Layer(layer, options);
-};
+export { Layer };

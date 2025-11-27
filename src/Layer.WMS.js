@@ -1,11 +1,15 @@
+import L from 'leaflet';
+import { Util } from './Util';
+import { Layer } from './Layer';
+
 /*
- * L.TimeDimension.Layer.WMS: wms Layer associated to a TimeDimension
+ * Layer.WMS: wms Layer associated to a TimeDimension
  */
 
-L.TimeDimension.Layer.WMS = L.TimeDimension.Layer.extend({
+var WMS = Layer.extend({
 
     initialize: function(layer, options) {
-        L.TimeDimension.Layer.prototype.initialize.call(this, layer, options);
+        Layer.prototype.initialize.call(this, layer, options);
         this._timeCacheBackward = this.options.cacheBackward || this.options.cache || 0;
         this._timeCacheForward = this.options.cacheForward || this.options.cache || 0;
         this._wmsVersion = this.options.wmsVersion || this.options.version || layer.options.version || "1.1.1";
@@ -47,7 +51,7 @@ L.TimeDimension.Layer.WMS = L.TimeDimension.Layer.extend({
                 method.call(context, this._layers[prop]);
             }
         }
-        return L.TimeDimension.Layer.prototype.eachLayer.call(this, method, context);
+        return Layer.prototype.eachLayer.call(this, method, context);
     },
 
     _onNewTimeLoading: function(ev) {
@@ -68,7 +72,7 @@ L.TimeDimension.Layer.WMS = L.TimeDimension.Layer.extend({
     },
 
     onAdd: function(map) {
-        L.TimeDimension.Layer.prototype.onAdd.call(this, map);
+        Layer.prototype.onAdd.call(this, map);
         if (this._availableTimes.length == 0) {
             this._requestTimeDimensionFromCapabilities();
         } else {
@@ -95,7 +99,7 @@ L.TimeDimension.Layer.WMS = L.TimeDimension.Layer.extend({
     },
 
     setOpacity: function(opacity) {
-        L.TimeDimension.Layer.prototype.setOpacity.apply(this, arguments);
+        Layer.prototype.setOpacity.apply(this, arguments);
         // apply to all preloaded caches
         for (var prop in this._layers) {
             if (this._layers.hasOwnProperty(prop) && this._layers[prop].setOpacity) {
@@ -105,7 +109,7 @@ L.TimeDimension.Layer.WMS = L.TimeDimension.Layer.extend({
     },
 
     setZIndex: function(zIndex){
-        L.TimeDimension.Layer.prototype.setZIndex.apply(this, arguments);
+        Layer.prototype.setZIndex.apply(this, arguments);
         // apply to all preloaded caches
         for (var prop in this._layers) {
             if (this._layers.hasOwnProperty(prop) && this._layers[prop].setZIndex) {
@@ -358,7 +362,7 @@ L.TimeDimension.Layer.WMS = L.TimeDimension.Layer.extend({
     },
 
     setAvailableTimes: function(times) {
-        this._availableTimes = L.TimeDimension.Util.parseTimesExpression(times, this._period);
+        this._availableTimes = Util.parseTimesExpression(times, this._period);
         this._updateTimeDimensionAvailableTimes();
     },
 
@@ -487,6 +491,4 @@ L.TileLayer.include({
 
 });
 
-L.timeDimension.layer.wms = function(layer, options) {
-    return new L.TimeDimension.Layer.WMS(layer, options);
-};
+export { WMS };

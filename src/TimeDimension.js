@@ -1,12 +1,13 @@
-/*jshint indent: 4, browser:true*/
-/*global L*/
+import L from 'leaflet';
+import { Util } from './Util';
+
 /*
- * L.TimeDimension: TimeDimension object manages the time component of a layer.
+ * TimeDimension object manages the time component of a layer.
  * It can be shared among different layers and it can be added to a map, and become
  * the default timedimension component for any layer added to the map.
  */
 
-L.TimeDimension = (L.Layer || L.Class).extend({
+var TimeDimension = (L.Layer || L.Class).extend({
 
     includes: (L.Evented || L.Mixin.Events),
 
@@ -263,12 +264,12 @@ L.TimeDimension = (L.Layer || L.Class).extend({
 
     _generateAvailableTimes: function () {
         if (this.options.times) {
-            return L.TimeDimension.Util.parseTimesExpression(this.options.times);
+            return Util.parseTimesExpression(this.options.times);
         } else if (this.options.timeInterval) {
-            var tiArray = L.TimeDimension.Util.parseTimeInterval(this.options.timeInterval);
+            var tiArray = Util.parseTimeInterval(this.options.timeInterval);
             var period = this.options.period || 'P1D';
             var validTimeRange = this.options.validTimeRange || undefined;
-            return L.TimeDimension.Util.explodeTimeRange(tiArray[0], tiArray[1], period, validTimeRange);
+            return Util.explodeTimeRange(tiArray[0], tiArray[1], period, validTimeRange);
         } else {
             return [];
         }
@@ -301,15 +302,15 @@ L.TimeDimension = (L.Layer || L.Class).extend({
 
         if (mode == 'extremes') {
             var period = this.options.period || 'P1D';
-            this._availableTimes = L.TimeDimension.Util.explodeTimeRange(new Date(times[0]), new Date(times[times.length - 1]), period);
+            this._availableTimes = Util.explodeTimeRange(new Date(times[0]), new Date(times[times.length - 1]), period);
         } else {
-            var parsedTimes = L.TimeDimension.Util.parseTimesExpression(times);
+            var parsedTimes = Util.parseTimesExpression(times);
             if (this._availableTimes.length === 0) {
                 this._availableTimes = parsedTimes;
             } else if (mode == 'intersect') {
-                this._availableTimes = L.TimeDimension.Util.intersect_arrays(parsedTimes, this._availableTimes);
+                this._availableTimes = Util.intersect_arrays(parsedTimes, this._availableTimes);
             } else if (mode == 'union') {
-                this._availableTimes = L.TimeDimension.Util.union_arrays(parsedTimes, this._availableTimes);
+                this._availableTimes = Util.union_arrays(parsedTimes, this._availableTimes);
             } else if (mode == 'replace') {
                 this._availableTimes = parsedTimes;
             } else {
@@ -366,12 +367,4 @@ L.TimeDimension = (L.Layer || L.Class).extend({
     }
 });
 
-L.Map.addInitHook(function () {
-    if (this.options.timeDimension) {
-        this.timeDimension = L.timeDimension(this.options.timeDimensionOptions || {});
-    }
-});
-
-L.timeDimension = function (options) {
-    return new L.TimeDimension(options);
-};
+export { TimeDimension };
