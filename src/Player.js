@@ -1,12 +1,10 @@
-/*jshint indent: 4, browser:true*/
-/*global L*/
-
+import L from 'leaflet';
 
 /*
  * L.TimeDimension.Player
  */
 //'use strict';
-L.TimeDimension.Player = (L.Layer || L.Class).extend({
+var Player = (L.Layer || L.Class).extend({
 
     includes: (L.Evented || L.Mixin.Events),
     initialize: function(options, timeDimension) {
@@ -174,3 +172,5 @@ L.TimeDimension.Player = (L.Layer || L.Class).extend({
         return this._steps;
     }
 });
+
+export { Player };

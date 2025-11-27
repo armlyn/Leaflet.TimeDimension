@@ -1,13 +1,8 @@
-/*
- * L.TimeDimension.Util
- */
+import * as iso8601 from 'iso8601-js-period';
 
-L.TimeDimension.Util = {
+const Util = {
     getTimeDuration: function(ISODuration) {
-        if (typeof nezasa === 'undefined') {
-            throw "iso8601-js-period library is required for Leatlet.TimeDimension: https://www.npmjs.com/package/iso8601-js-period";
-        }
-        return nezasa.iso8601.Period.parse(ISODuration, true);
+        return iso8601.Period.parse(ISODuration, true);
     },
 
     addTimeDuration: function(date, duration, utc) {
@@ -213,3 +208,5 @@ L.TimeDimension.Util = {
     }
 
 };
+
+export { Util };

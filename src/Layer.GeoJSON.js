@@ -1,11 +1,15 @@
+import L from 'leaflet';
+import { Util } from './Util';
+import { Layer } from './Layer';
+
 /*
  * L.TimeDimension.Layer.GeoJson:
  */
 
-L.TimeDimension.Layer.GeoJson = L.TimeDimension.Layer.extend({
+var GeoJson = Layer.extend({
 
     initialize: function(layer, options) {
-        L.TimeDimension.Layer.prototype.initialize.call(this, layer, options);
+        Layer.prototype.initialize.call(this, layer, options);
         this._updateTimeDimension = this.options.updateTimeDimension || false;
         this._updateTimeDimensionMode = this.options.updateTimeDimensionMode || 'extremes'; // 'union', 'replace' or extremes
         this._duration = this.options.duration || null;
@@ -33,7 +37,7 @@ L.TimeDimension.Layer.GeoJson = L.TimeDimension.Layer.extend({
     },
 
     onAdd: function(map) {
-        L.TimeDimension.Layer.prototype.onAdd.call(this, map);
+        Layer.prototype.onAdd.call(this, map);
         if (this._loaded) {
             this._setAvailableTimes();
         }
@@ -43,7 +47,7 @@ L.TimeDimension.Layer.GeoJson = L.TimeDimension.Layer.extend({
         if (this._currentLayer) {
             method.call(context, this._currentLayer);
         }
-        return L.TimeDimension.Layer.prototype.eachLayer.call(this, method, context);
+        return Layer.prototype.eachLayer.call(this, method, context);
     },
 
     isReady: function(time) {
@@ -63,7 +67,7 @@ L.TimeDimension.Layer.GeoJson = L.TimeDimension.Layer.extend({
             minTime = 0;
         if (this._duration) {
             var date = new Date(maxTime);
-            L.TimeDimension.Util.subtractTimeDuration(date, this._duration, true);
+            Util.subtractTimeDuration(date, this._duration, true);
             minTime = date.getTime();
         }
 
@@ -111,7 +115,7 @@ L.TimeDimension.Layer.GeoJson = L.TimeDimension.Layer.extend({
                 }
             }
         }
-        this._availableTimes = L.TimeDimension.Util.sort_and_deduplicate(times);
+        this._availableTimes = Util.sort_and_deduplicate(times);
         this._updateCurrentTime = this._updateCurrentTime || (this._timeDimension && this._timeDimension.getAvailableTimes().length == 0);
         if (this._timeDimension && (this._updateTimeDimension || this._timeDimension.getAvailableTimes().length == 0)) {
             this._timeDimension.setAvailableTimes(this._availableTimes, this._updateTimeDimensionMode);
@@ -204,6 +208,4 @@ L.TimeDimension.Layer.GeoJson = L.TimeDimension.Layer.extend({
 
 });
 
-L.timeDimension.layer.geoJson = function(layer, options) {
-    return new L.TimeDimension.Layer.GeoJson(layer, options);
-};
+export { GeoJson };
